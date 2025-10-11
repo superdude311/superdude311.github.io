@@ -1,43 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
-<body style="background-color:#1f1f1f;">
-<style>
-a:link {
-  color: lightgreen;
-  background-color: transparent;
-  text-decoration: underline;
-}
-
-a:visited {
-  color: darkcyan;
-  background-color: transparent;
-  text-decoration: none;
-}
-
-a:hover {
-  color: green;
-  background-color: transparent;
-  text-decoration: underline;
-}
-
-body {
-  color: antiquewhite
-}
-
-</style>
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
   <title>Resume</title>
+  <style>
+    :root {
+      --bg: #1f1f1f;
+      --card: #141414;
+      --text: antiquewhite;
+      --muted: #9e9e9e;
+      --border: #333;
+      --border-strong: #444;
+      --radius: 12px;
+    }
+
+    /* Base */
+    html, body {
+      height: 100%;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+      line-height: 1.45;
+    }
+
+    /* Links (keeping your original palette) */
+    a:link {
+      color: lightgreen;
+      background-color: transparent;
+      text-decoration: underline;
+    }
+    a:visited {
+      color: darkcyan;
+      background-color: transparent;
+      text-decoration: none;
+    }
+    a:hover {
+      color: green;
+      background-color: transparent;
+      text-decoration: underline;
+    }
+
+    /* Layout */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    header p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Actions */
+    #resume-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn:hover {
+      border-color: #666;
+    }
+
+    /* Viewer card */
+    .viewer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .viewer iframe {
+      display: block;
+      width: 100%;
+      height: 82vh; /* responsive height */
+      border: 0;
+      background: #121212;
+    }
+
+    /* Fallback message inside the card (only shown if iframe fails to load or is blocked) */
+    .fallback {
+      padding: 18px;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Small screens */
+    @media (max-width: 640px) {
+      .viewer iframe {
+        height: 78vh;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header><h1>Resume</h1></header>
-    <section id="resume">
-    <h2>Under Construction</h2>
-    </section>
-  <footer>
-    <p>This website is built using HTML and CSS.</p>
-    <p>© 2025 Matthew Kibarian</p>
-  </footer>
+  <div class="wrap">
+    <header>
+      <h1>Resume</h1>
+      <p>If the embedded viewer doesn’t load on your device, use the buttons below.</p>
+    </header>
+
+    <main>
+      <section id="resume">
+        <div id="resume-actions" aria-label="Resume actions">
+          <!-- Update the href/src if your file name/path differs -->
+          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+          <a class="btn" href="resume.pdf" download>Download PDF</a>
+          <button type="button" class="btn" id="printResume">Print</button>
+        </div>
+
+        <div class="viewer" id="viewerCard">
+          <iframe
+            id="resumeFrame"
+            src="resume.pdf#view=FitH"
+            title="Matthew Kibarian — Resume"
+            loading="lazy"
+          ></iframe>
+          <div class="fallback" id="viewerFallback">
+            <p>
+              Inline PDF viewing isn’t supported in this browser. You can
+              <a href="resume.pdf" target="_blank" rel="noopener">open the resume in a new tab</a>
+              or <a href="resume.pdf" download>download it</a>.
+            </p>
+          </div>
+        </div>
+
+        <noscript>
+          JavaScript is off. You can
+          <a href="resume.pdf" target="_blank" rel="noopener">open the resume here</a>.
+        </noscript>
+      </section>
+    </main>
+
+    <footer>
+      <p>This website is built using HTML and CSS.</p>
+      <p>© 2025 Matthew Kibarian</p>
+    </footer>
+  </div>
+
+  <script>
+    // Print handler: try printing the embedded PDF (same-origin). If blocked, open in a new tab.
+    document.getElementById('printResume')?.addEventListener('click', () => {
+      const f = document.getElementById('resumeFrame');
+      try {
+        // Some browsers block cross-origin frame print; catch and fallback.
+        if (f && f.contentWindow) {
+          f.contentWindow.focus();
+          f.contentWindow.print();
+        } else {
+          window.open('resume.pdf', '_blank', 'noopener');
+        }
+      } catch (e) {
+        window.open('resume.pdf', '_blank', 'noopener');
+      }
+    });
+
+    // Lightweight fallback detection:
+    // If the iframe fails to load (common on some iOS/Safari configurations), show a helpful message.
+    // We attempt a heuristic: listen for 'load' and also time out after a moment to show fallback if blank.
+    (function setupViewerFallback() {
+      const frame = document.getElementById('resumeFrame');
+      const fallback = document.getElementById('viewerFallback');
+
+      let loaded = false;
+      frame.addEventListener('load', () => {
+        // If it loaded, keep fallback hidden.
+        loaded = true;
+      });
+
+      // After 1.2s, if nothing fired, show fallback.
+      setTimeout(() => {
+        if (!loaded) {
+          fallback.style.display = 'block';
+        }
+      }, 1200);
+    })();
+  </script>
 </body>
 </html>
