@@ -1,96 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Resume</title>
-  <link rel="stylesheet" href="/files/style.css">
+  <meta name="description" content="Matthew Kibarian's personal website." />
+  <script>
+    (function(){try{var t=localStorage.getItem('mk-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';document.documentElement.dataset.theme=t||'dark';}catch(e){}})();
+  </script>
+
+  <link rel="stylesheet" href="files/style.css">
+  
 </head>
-<body>
-  <div class="wrap">
-    <header>
+<body data-section="resume">
+  <div class="site-shell">
+    <header class="page-header">
       <h1>Resume</h1>
-      <p>If the embedded viewer doesn’t load on your device, use the buttons below.</p>
+      <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" data-nav-target="home">Home</a></li>
+        <li><a href="everything.html" data-nav-target="everything">Everything</a></li>
+        <li><a href="now.html" data-nav-target="now">Now</a></li>
+        <li><a href="projects.html" data-nav-target="projects">Things</a></li>
+        <li><a href="writing.html" data-nav-target="writing">Writing</a></li>
+        <li><a href="photos.html" data-nav-target="photos">Photos</a></li>
+        <li><a href="reviews.html" data-nav-target="courses">Courses</a></li>
+        <li><a href="links.html" data-nav-target="links">Links</a></li>
+        <li><a href="sitemap.html" data-nav-target="sitemap">Sitemap</a></li>
+      </ul>
+    </nav>
     </header>
 
     <main>
-      <section id="resume">
+      <section id="resume" class="intro">
+        <p>If the embedded viewer doesn’t load on your device, use the buttons below.</p>
         <div id="resume-actions" aria-label="Resume actions">
           <!-- Update the href/src if your file name/path differs -->
-          <a class="btn" href="files/resume10.25.pdf" target="_blank" rel="noopener">Open in new tab</a>
-          <a class="btn" href="files/resume10.25.pdf" download>Download PDF</a>
+          <a class="btn plain" href="files/resume10.25.pdf" target="_blank" rel="noopener">Open in new tab</a>
+          <a class="btn plain" href="files/resume10.25.pdf" download>Download PDF</a>
           <button type="button" class="btn" id="printResume">Print</button>
         </div>
+      </section>
 
-        <div class="viewer" id="viewerCard">
-          <iframe
-            id="resumeFrame"
-            src="files/resume10.25.pdf#view=FitH"
-            title="Matthew Kibarian — Resume"
-            loading="lazy"
-          ></iframe>
-          <div class="fallback" id="viewerFallback">
-            <p>
-              Inline PDF viewing isn’t supported in this browser. You can
-              <a href="files/resume10.25.pdf" target="_blank" rel="noopener">open the resume in a new tab</a>
-              or <a href="files/resume10.25.pdf" download>download it</a>.
-            </p>
-          </div>
+      <section class="viewer resume-viewer-shell" id="viewerCard" aria-label="Resume PDF viewer">
+        <!--
+          Firefox/Chrome/Safari all handle embedded PDFs a little differently.
+          The iframe needs an explicit height, and the fallback should be hidden
+          unless JS decides the frame truly failed. Keeping this as an iframe
+          makes it work well on GitHub Pages with a normal static PDF.
+        -->
+        <iframe
+          id="resumeFrame"
+          class="resume-frame"
+          src="files/resume10.25.pdf#toolbar=1&navpanes=0&view=FitH"
+          title="Matthew Kibarian — Resume PDF"
+          loading="eager"
+        ></iframe>
+
+        <div class="fallback resume-fallback" id="viewerFallback" hidden>
+          <p>
+            Inline PDF viewing may be blocked on this browser/device. You can
+            <a href="files/resume10.25.pdf" target="_blank" rel="noopener">open the resume in a new tab</a>
+            or <a href="files/resume10.25.pdf" download>download it</a>.
+          </p>
         </div>
 
         <noscript>
-          JavaScript is off. You can
-          <a href="files/resume10.25.pdf" target="_blank" rel="noopener">open the resume here</a>.
+          <p class="resume-fallback-static">
+            JavaScript is off. You can
+            <a href="files/resume10.25.pdf" target="_blank" rel="noopener">open the resume here</a>.
+          </p>
         </noscript>
       </section>
+
+      <script>
+        document.getElementById('printResume')?.addEventListener('click', () => {
+          // Browser PDF viewers do not reliably allow scripted printing from an iframe,
+          // especially in Firefox. Opening the PDF is the least broken static-site behavior.
+          window.open('files/resume10.25.pdf', '_blank', 'noopener');
+        });
+
+        (function setupViewerFallback() {
+          const frame = document.getElementById('resumeFrame');
+          const fallback = document.getElementById('viewerFallback');
+          if (!frame || !fallback) return;
+
+          let loaded = false;
+          frame.addEventListener('load', () => {
+            loaded = true;
+            fallback.hidden = true;
+          });
+
+          // If the iframe never fires load, show the fallback without covering the buttons above.
+          setTimeout(() => {
+            if (!loaded) fallback.hidden = false;
+          }, 2500);
+        })();
+      </script>
+
     </main>
 
     <footer>
-      <p>This website is built using HTML and CSS.</p>
-      <p>© 2025 Matthew Kibarian</p>
-    </footer>
+    <p>Made by hand in HTML/CSS. Last updated whenever I remember to.</p>
+    <p><a href="resume.html">Resume</a> · <a href="https://github.com/superdude311" target="_blank" rel="noopener">GitHub</a> · <a href="sitemap.html">Sitemap</a></p>
+    <p>© 2026 Matthew Kibarian</p>
+  </footer>
   </div>
-
-  <script>
-    // Print handler: try printing the embedded PDF (same-origin). If blocked, open in a new tab.
-    document.getElementById('printResume')?.addEventListener('click', () => {
-      const f = document.getElementById('resumeFrame');
-      try {
-        // Some browsers block cross-origin frame print; catch and fallback.
-        if (f && f.contentWindow) {
-          f.contentWindow.focus();
-          f.contentWindow.print();
-        } else {
-          window.open('files/resume10.25.pdf', '_blank', 'noopener');
-        }
-      } catch (e) {
-        window.open('files/resume10.25.pdf', '_blank', 'noopener');
-      }
-    });
-
-    // Lightweight fallback detection:
-    // If the iframe fails to load (common on some iOS/Safari configurations), show a helpful message.
-    // We attempt a heuristic: listen for 'load' and also time out after a moment to show fallback if blank.
-    (function setupViewerFallback() {
-      const frame = document.getElementById('resumeFrame');
-      const fallback = document.getElementById('viewerFallback');
-
-      let loaded = false;
-      frame.addEventListener('load', () => {
-        // If it loaded, keep fallback hidden.
-        loaded = true;
-      });
-
-      // After 1.2s, if nothing fired, show fallback.
-      setTimeout(() => {
-        if (!loaded) {
-          fallback.style.display = 'block';
-        }
-      }, 1200);
-    })();
-  </script>
+  <script src="files/nav.js"></script>
+  <script src="files/theme.js"></script>
 </body>
 </html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Things I’ve Made</title>
+  <meta name="description" content="Matthew Kibarian's personal website." />
+  <script>
+    (function(){try{var t=localStorage.getItem('mk-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';document.documentElement.dataset.theme=t||'dark';}catch(e){}})();
+  </script>
+
+  <link rel="stylesheet" href="files/style.css">
+  
+</head>
+<body data-section="projects">
+  <div class="site-shell">
+    <header class="page-header">
+      <h1>Things I’ve Made</h1>
+      <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" data-nav-target="home">Home</a></li>
+        <li><a href="everything.html" data-nav-target="everything">Everything</a></li>
+        <li><a href="now.html" data-nav-target="now">Now</a></li>
+        <li><a href="projects.html" data-nav-target="projects">Things</a></li>
+        <li><a href="writing.html" data-nav-target="writing">Writing</a></li>
+        <li><a href="photos.html" data-nav-target="photos">Photos</a></li>
+        <li><a href="reviews.html" data-nav-target="courses">Courses</a></li>
+        <li><a href="links.html" data-nav-target="links">Links</a></li>
+        <li><a href="sitemap.html" data-nav-target="sitemap">Sitemap</a></li>
+      </ul>
+    </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p>This page is for things I’ve made, helped make, or keep coming back to. It can be a portfolio when it needs to be, but it should mostly feel like a shelf of objects.</p>
+        <p class="small">The lists below are preserved from the old homepage. Add individual project pages over time when you have photos, diagrams, mistakes, and actual thoughts worth writing down.</p>
+      </section>
+
+      <section id="project-page-pattern" class="placeholder-guide">
+        <strong>Placeholder guide for future project pages:</strong>
+        <ol>
+          <li>Make a file like <code>projects/hdmi-fpga.html</code>.</li>
+          <li>Use the template in <code>projects/project-template.html</code>.</li>
+          <li>Link the project name below to the new page instead of only to GitHub.</li>
+          <li>Keep the tone human: what it is, why you cared, what broke, what you learned, what happens next.</li>
+        </ol>
+      </section>
+
+      <section id="software">
+        <h2>Software</h2>
+        <ul>
+          <li><a href="https://github.com/superdude311/6502-debugger" target="_blank" rel="noopener">6502 debugger project</a> – debugger/flash programmer for my computer based on the 6502 microprocessor. Allows reprogramming of the flash using the 50 cent CH32X035 MCU.</li>
+          <li><a href="https://github.com/superdude311/112rraria" target="_blank" rel="noopener">112rraria</a> - feature-light version of terraria created in 6 weeks for CMU's 15-112. Terrain generation using custom implementation of Perlin noise. See my showcase video <a href="https://www.youtube.com/watch?v=ffbAr31rHlw">here</a>.</li>
+          <li><a href="https://github.com/superdude311/Turtlebot3_ARENA" target="_blank" rel="noopener">Turtlebot3 + ArenaXR</a> - digital twin of a Turtlebot3 robot in the ArenaXR platform. This allows the robot to be controlled via VR. Created under CMU Professor Anthony Rowe.</li>
+          <li><a href="https://github.com/superdude311/statbotics-analysis" target="_blank" rel="noopener">Statbotics Analysis Tools</a> - tools to analyze and rank FRC teams using the Statbotics API. Hopefully will be updated soon with automatic team lists from TBA.</li>
+          <li><a href="https://github.com/superdude311/superdude311.github.io" target="_blank" rel="noopener">Portfolio/Personal Website</a> - this website was written in HTML. Check out the source code here</li>
+        </ul>
+      </section>
+
+      <section id="mechanical-design">
+        <h2>Mechanical Design</h2>
+        <ul>
+          <li><a href="https://basiliskrobotics.com" target="_blank" rel="noopener">Basilisk Robotics</a> - robotics startup aiming to create autonomous boat cleaning and inspection robots. Currently prototyping.</li>
+          <li><a href="https://github.com/superdude311/2025-Ri3D" target="_blank" rel="noopener">Reefscape Ri3D</a> - robot CAD in 3 days for the 2025 FRC game, Reefscape. Robot scores in all 4 levels and descores Algae gamepieces.</li>
+          <li><a href="https://team751.com" target="_blank" rel="noopener">barn2robotics designs</a> - various components designed for FRC team 751's competition robots (2023 intake, 2024 shooter). Also created the team's <a href="https://www.chiefdelphi.com/t/team-751-handbook-public-release/473521">first handbook</a> and was the Drive Coach of the 2024 season</li>
+        </ul>
+      </section>
+
+      <section id="electronic-design">
+        <h2>Electronic Design</h2>
+        <ul>
+          <li><a href="https://lastanvil.com" target="_blank" rel="noopener">Last Anvil -- Ember</a> - created the Ember line of electronic devices for Last Anvil Innovations. Currently developed 4 products for the 2026 offseason, with more on the way!</li>
+          <li><a href="https://eightbit.computer" target="_blank" rel="noopener">The Unbreadboard Computer</a> - 6502 computer PCB, based off of CMU's <a href="https://breadboard.computer/">98-341</a>. I plan to expand on this platform to make other retro computers in the future (LINK COMING SOON)</li>
+          <li><a href="https://github.com/superdude311/OL-Professional" target="_blank" rel="noopener">OL Professional</a> - Semi-Ortholinear 90% Keyboard PCB Based on the nRF52840, designed for my friend Andrew. Check out his other projects <a href="https://andrew-yuan.com">here</a></li>
+          <li><a href="https://github.com/superdude311/roborio-carrier" target="_blank" rel="noopener">RoboRIO carrier board</a> - a Molex SL based carrier board for the roboRIO</li>
+          <li><a href="https://github.com/CMU-Robotics-Club/Red-Robot-2026/tree/main/hardware/robot-board" target="_blank" rel="noopener">Red Robot Mainboard</a> - A refresh of the main robot control board for Roboclub's annual Red Robot Hackathon.</li>
+        </ul>
+      </section>
+
+      <section id="graveyard">
+        <h2>Abandoned / paused / someday</h2>
+        <div class="placeholder-guide">
+          <strong>Placeholder guide:</strong> this is where the site can be more honest than a résumé. Add projects that are paused, too ambitious, waiting on parts, or maybe never happening. A personal website is allowed to have ghosts.
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+    <p>Made by hand in HTML/CSS. Last updated whenever I remember to.</p>
+    <p><a href="resume.html">Resume</a> · <a href="https://github.com/superdude311" target="_blank" rel="noopener">GitHub</a> · <a href="sitemap.html">Sitemap</a></p>
+    <p>© 2026 Matthew Kibarian</p>
+  </footer>
+  </div>
+  <script src="files/nav.js"></script>
+  <script src="files/theme.js"></script>
+</body>
+</html>

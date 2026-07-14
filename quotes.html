@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quote Generator Notes</title>
+  <meta name="description" content="Matthew Kibarian's personal website." />
+  <script>
+    (function(){try{var t=localStorage.getItem('mk-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)t='light';document.documentElement.dataset.theme=t||'dark';}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="files/style.css">
+</head>
+<body data-section="everything">
+  <div class="site-shell">
+    <header class="page-header">
+      <h1>Quote Generator Notes</h1>
+      <nav class="site-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" data-nav-target="home">Home</a></li>
+        <li><a href="everything.html" data-nav-target="everything">Everything</a></li>
+        <li><a href="now.html" data-nav-target="now">Now</a></li>
+        <li><a href="projects.html" data-nav-target="projects">Things</a></li>
+        <li><a href="writing.html" data-nav-target="writing">Writing</a></li>
+        <li><a href="photos.html" data-nav-target="photos">Photos</a></li>
+        <li><a href="reviews.html" data-nav-target="courses">Courses</a></li>
+        <li><a href="links.html" data-nav-target="links">Links</a></li>
+        <li><a href="sitemap.html" data-nav-target="sitemap">Sitemap</a></li>
+      </ul>
+    </nav>
+    </header>
+    <main>
+  <section class="note">
+    <p>This is the planning page for a future quote generator. Do not turn it into generic inspirational slop.</p>
+  </section>
+  <section class="grid">
+    <article class="card"><h2>Data shape</h2><pre><code>[
+  {
+    "text": "Quote here.",
+    "source": "Person / book / game / friend",
+    "tags": ["engineering", "funny"]
+  }
+]</code></pre></article>
+    <article class="card"><h2>Behavior</h2><ul><li>Load <code>data/quotes.json</code>.</li><li>Pick one quote randomly.</li><li>Render it into a small homepage module.</li><li>Add a small “new quote” button.</li><li>Fail silently if JavaScript breaks.</li></ul></article>
+    <article class="card"><h2>Good quote sources</h2><ul><li>engineering notes</li><li>game dialogue</li><li>things friends said</li><li>CMU/FRC fragments</li><li>books/articles that actually stuck with you</li></ul></article>
+  </section>
+</main>
+    <footer>
+    <p>Made by hand in HTML/CSS. Last updated whenever I remember to.</p>
+    <p><a href="resume.html">Resume</a> · <a href="https://github.com/superdude311" target="_blank" rel="noopener">GitHub</a> · <a href="sitemap.html">Sitemap</a> · <a href="colophon.html">Colophon</a></p>
+    <p>© 2026 Matthew Kibarian</p>
+  </footer>
+  </div>
+  <script src="files/nav.js"></script>
+  <script src="files/theme.js"></script>
+</body>
+</html>
