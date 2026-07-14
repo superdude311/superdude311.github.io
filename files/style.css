@@ -21,9 +21,18 @@ body{
 
 /* Narrow column like eightbit.computer */
 /* Constrain + center the main column */
+/* Constrain + center the main column
+   Support two common layouts used across the site:
+   - pages that place sections directly under body (index.html)
+   - pages that wrap content in a <main> element (resume.html, reviews.html)
+*/
 body > header,
 body > section,
-body > footer{
+body > footer,
+body > main,
+body > main > header,
+body > main > section,
+body > main > footer{
   width: min(820px, calc(100% - 32px));
   margin-inline: auto;   /* <-- centers the column */
 }
@@ -47,7 +56,7 @@ header::after{
 }
 
 h2{ margin:18px 0 6px; }
-h3{ margin:12px 0 4px; font-size:1.05rem; }
+h3{ margin:12px 0 4px; font-size:1.1rem; }
 p{ margin:0 0 .9em; }
 small,.small{ font-size:.85rem; color:var(--muted); }
 
@@ -71,5 +80,47 @@ footer{
   font-size:.9rem;
 }
 
+/* Site navigation (global) */
+.site-nav{ text-align:center; margin:12px 0; }
+.site-nav ul{ list-style:none; margin:0; padding:0; display:inline-flex; gap:18px; align-items:center; }
+.site-nav li{ margin:0; }
+.site-nav a.plain{ color:lightgreen; font-weight:600; text-decoration:none; }
+.site-nav a.plain:hover{ color:green; }
+/* Bold the current page link for accessibility. JS will set aria-current="page" on the matching link */
+.site-nav a[aria-current="page"]{ font-weight:700; }
+
 /* Make your small note look muted without inline styles */
 p[style*="font-size:12px"]{ color:var(--muted); }
+
+/* Responsive resume/pdf viewer */
+.viewer{ margin:12px 0; }
+.viewer iframe{
+  width:100%;
+  min-height:55vh; /* scale with viewport height */
+  border:1px solid var(--border);
+  background:#fafafa;
+}
+
+/* Style blockquotes with an oblique italic voice and a subtle left accent */
+blockquote{
+  margin:0 0 0.4em; /* reduced bottom gap for tighter spacing */
+  /* increase left padding to make room for the bar + caret */
+  padding:0.4em 0 0.4em 1.6em;
+  position:relative;
+  font-style:italic;
+  color:var(--muted);
+}
+
+/* right-pointing triangle caret to the right of the bar */
+blockquote::after{
+  content:"";
+  position:absolute;
+  /* place to the right of the bar; tuned to match spacing visually */
+  left:.8em;
+  top:.8em; /* align with the bar's top/bottom to match height */
+  width:0;
+  height:0;
+  border-top:.4em solid transparent;
+  border-bottom:.4em solid transparent;
+  border-left:.45em solid lightgreen;
+}
