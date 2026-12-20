@@ -16,31 +16,130 @@
     <p style="font-size:12px"> Note that this is website is not my resume, nor is it representitive of everything I do. I made this to write about cool things I'm doing, or just broader musings on interesting topics. If you would like to read my resume, you can find it <a href="resume.html">here</a></p>
     <br>
   </section>
-  <section id="projects">
-    <h2>Projects</h2>
-    <h3>Software</h3>
-    <ul>
-      <li><a href="https://github.com/superdude311/6502-debugger" target="_blank">6502 debugger project</a> – debugger/flash programmer for my computer based on the 6502 microprocessor. Allows reprogramming of the flash using the 50 cent CH32X035 MCU.</li>
-      <li><a href="https://github.com/superdude311/112rraria" target="_blank"> 112rraria</a> - feature-light version of terraria created in 6 weeks for CMU's 15-112. Terrain generation using custom implementation of Perlin noise. See my showcase video <a href="https://www.youtube.com/watch?v=ffbAr31rHlw">here</a>.</li>
-      <li><a href="https://github.com/superdude311/Turtlebot3_ARENA" target="_blank">Turtlebot3 + ArenaXR</a> - digital twin of a Turtlebot3 robot in the ArenaXR platform. This allows the robot to be controlled via VR. Created under CMU Professor Anthony Rowe.</li>
-      <li><a href="https://github.com/superdude311/statbotics-analysis" target="_blank"> Statbotics Analysis Tools</a> - tools to analyze and rank FRC teams using the Statbotics API. Hopefully will be updated soon with automatic team lists from TBA.</li>
-      <li><a href="https://github.com/superdude311/superdude311.github.io" target="_blank"> Portfolio/Personal Website</a> - this website was written in HTML. Check out the source code here</li>
-    </ul>
-    <h3>Mechanical Design</h3>
-    <ul>
-      <li><a href="https://basiliskrobotics.com" target="_blank"> Basilisk Robotics</a> - robotics startup aiming to create autonomous boat cleaning and inspection robots. Currently prototyping.</li>
-      <li><a href="https://github.com/superdude311/2025-Ri3D" target="_blank"> Reefscape Ri3D</a> - robot CAD in 3 days for the 2025 FRC game, Reefscape. Robot scores in all 4 levels and descores Algae gamepieces.</li>
-      <li><a href="https://team751.com" target="_blank"> barn2robotics designs</a> - various components designed for FRC team 751's competition robots (2023 intake, 2024 shooter). Also created the team's <a href="https://www.chiefdelphi.com/t/team-751-handbook-public-release/473521">first handbook</a> and was the Drive Coach of the 2024 season</li>
-    </ul>
-    <h3>Electronic Design</h3>
-    <ul>
-      <li><a href="https://lastanvil.com" target="_blank"> Last Anvil -- Ember</a> - created the Ember line of electronic devices for Last Anvil Innovations. Currently developed 4 products for the 2025-2026 season, with more on the way!</li>
-      <li><a href="eightbit.computer" target="_blank"> The Unbreadboard Computer</a> - 6502 computer PCB, based off of CMU's <a href="https://breadboard.computer/">98-341</a>. I plan to expand on this platform to make other retro computers in the future (LINK COMING SOON) </li>
-      <li><a href="https://github.com/superdude311/OL-Professional" target="_blank"> OL Professional</a> - Semi-Ortholinear 90% Keyboard PCB Based on the nRF52840, designed for my friend Andrew. Check out his other projects <a href="https://andrew-yuan.com">here</a></li>
-      <li><a href="https://github.com/superdude311/roborio-carrier" target="_blank"> RoboRIO carrier board</a> - a Molex SL based carrier board for the roboRIO</li>
-    </ul>
-    <br>
-  </section>
+
+<section id="projects">
+    <h2>Selected Engineering Projects</h2>
+
+    <article id="basilisk">
+        <h3>
+            <a href="https://basiliskrobotics.com">
+                Basilisk Robotics
+            </a> — Underwater Robotics
+        </h3>
+        <p class="project-status">
+            Cofounder &amp; Electrical Systems Lead |
+            System development and preliminary bench testing
+        </p>
+
+        <p>I'm developing the electrical architecture for a tethered
+        underwater robot for automated boat hull cleaning and inspection.
+        The project involves a 48–56 V DC power system with a roughly
+        2.5 kW design target over a 150 ft tether.</p>
+
+        <ul>
+            <li>Designed a custom six-layer power distribution PCB
+            integrating DC-DC conversion, protection, monitoring,
+            and power distribution.</li>
+
+            <li>Established a benchtop test setup to characterize
+            converter evaluation hardware ahead of custom board
+            fabrication.</li>
+
+            <li>Coordinate electrical integration with the mechanical
+            and software teams.</li>
+        </ul>
+    </article>
+
+    <article id="red-robot">
+        <h3>CMU RoboClub — Red Robot Hackathon</h3>
+        <p class="project-status">
+            Independent PCB design | Fabricated and deployed
+        </p>
+
+        <p>I developed the complete schematic and four-layer PCB
+        layout for the Red Robot Hackathon controller, replacing
+        an earlier module-based design with integrated ESP32,
+        motor and servo control, power regulation, and a
+        line-follower interface.</p>
+
+        <p>The boards were fabricated and used at a 200-participant
+        hardware hackathon. Our team subsequently addressed power
+        rail decoupling issues, and we plan to use the platform
+        in future offerings of the Fun With Robots course.</p>
+    </article>
+
+    <article id="last-anvil">
+        <h3>
+            <a href="https://lastanvil.com">
+                Last Anvil Innovations
+            </a> — Ember Electronics
+        </h3>
+        <p class="project-status">
+            Lead Product Engineer | Pre-release product development
+        </p>
+
+        <p>I develop custom electronics for FIRST Robotics Competition
+        robots, working from product requirements through component
+        selection, schematic design, PCB layout, and manufacturing
+        preparation.</p>
+
+        <ul>
+            <li>Compact digital I/O peripherals.</li>
+            <li>A modular CAN-FD sensor architecture and networked
+            I/O aggregator, both in development.</li>
+            <li>A protected 5 V buck-boost power module integrating
+            reverse-polarity protection, undervoltage lockout,
+            an eFuse, and power monitoring.</li>
+        </ul>
+    </article>
+
+    <article id="6502">
+        <h3>
+            <a href="https://eightbit.computer">6502 Computers</a>
+        </h3>
+        <p class="project-status">
+            Functional breadboard computer |
+            Custom PCB and programmer in development
+        </p>
+
+        <p>I built a working 6502 breadboard computer following CMU's
+        <a href="https://breadboard.computer/">
+            Build Your Own Breadboard Computer course (98-341)
+        </a>, then adapted the architecture to a custom PCB with
+        an integrated CH32X035-based parallel flash programmer.
+        The programmer software is nearing completion, but hardware
+        validation is pending.</p>
+
+        <p>As a teaching assistant, I've helped expand the course
+        and troubleshoot other students' computers, including
+        issues involving electrical noise and parasitic capacitance.</p>
+
+        <p>
+            <a href="https://github.com/superdude311/6502-debugger">
+                Flash programmer source code
+            </a>
+            ·
+            <a href="https://eightbit.computer/">More 8-bit projects</a>
+        </p>
+    </article>
+
+    <article id="digital-design">
+        <h3>Digital Design &amp; Systems Programming</h3>
+        <p class="project-status">
+            CMU coursework, 18-341 and 18-213
+        </p>
+
+        <p>Recent SystemVerilog projects include a pipelined matrix
+        multiplication accelerator, a four-port network-on-chip
+        router, a partnered USB protocol implementation, and an
+        assertion-based memory controller verification environment.</p>
+
+        <p>I've also implemented low-level systems software in C,
+        including a dynamic memory allocator, cache simulator,
+        Unix shell with job control, and concurrent HTTP proxy.</p>
+    </article>
+</section>
+
   <section id="education">
     <h2>Education</h2>
     <p>Carnegie Mellon University (2024-2028), B.S. in Electrical and Computer Engineering, Minor in Materials Science Engineering</p>
