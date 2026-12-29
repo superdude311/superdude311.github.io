@@ -110,6 +110,18 @@ footer{
     margin: 0.75rem 0 1.25rem;
 }
 
+
+.profile-photo {
+    display: block;
+    width: 190px;
+    max-width: 60%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    margin: 1.25rem auto 2rem;
+    border-radius: 3px;
+}
+
 #projects .project-detail figure {
     margin: 0;
 }
