@@ -104,6 +104,12 @@ footer{
     margin: 1rem 0;
 }
 
+.project-specs {
+    font-size: 0.9em;
+    line-height: 1.6;
+    margin: 0.75rem 0 1.25rem;
+}
+
 #projects .project-detail figure {
     margin: 0;
 }
@@ -146,3 +152,13 @@ footer{
 }
 /* Make your small note look muted without inline styles */
 p[style*="font-size:12px"]{ color:var(--muted); }
+
+#projects figure a::before,
+#projects figure a::after {
+    content: none !important;
+}
+
+#projects figure a {
+    display: block;
+    text-decoration: none;
+}
