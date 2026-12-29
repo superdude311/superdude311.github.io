@@ -19,52 +19,127 @@
 
 <section id="projects">
     <h2>Selected Engineering Projects</h2>
-
     <article id="basilisk">
         <h3>
             <a href="https://basiliskrobotics.com">
                 Basilisk Robotics
-            </a> — Underwater Robotics
+            </a> — Electrical Systems
         </h3>
+    
         <p class="project-status">
             Cofounder &amp; Electrical Systems Lead |
-            System development and preliminary bench testing
+            Design and preliminary subsystem validation
         </p>
-
-        <p>I'm developing the electrical architecture for a tethered
-        underwater robot for automated boat hull cleaning and inspection.
-        The project involves a 48–56 V DC power system with a roughly
-        2.5 kW design target over a 150 ft tether.</p>
-
+    
+        <p>
+            I'm developing the power and electrical architecture
+            for a tethered underwater robot for automated boat
+            hull cleaning and inspection.
+        </p>
+    
+        <div class="project-metrics">
+            <span><strong>48–56 V</strong> DC input</span>
+            <span><strong>~2.5 kW</strong> System design target</span>
+            <span><strong>6 layers</strong> Custom PDM PCB</span>
+        </div>
+    
+        <figure>
+            <img src="./files/PDM-v0.svg"
+                 alt="High-level electrical power distribution architecture"
+                 loading="lazy">
+            <figcaption>
+                Electrical architecture of the robot's
+                power distribution system.
+            </figcaption>
+        </figure>
+    
         <ul>
-            <li>Designed a custom six-layer power distribution PCB
-            integrating DC-DC conversion, protection, monitoring,
-            and power distribution.</li>
-
-            <li>Established a benchtop test setup to characterize
-            converter evaluation hardware ahead of custom board
-            fabrication.</li>
-
-            <li>Coordinate electrical integration with the mechanical
-            and software teams.</li>
+            <li>Designed a custom power distribution PCB integrating
+                DC-DC conversion, protection, sensing and
+                fused power distribution.</li>
+            <li>Evaluated converter hardware under controlled loads
+                ahead of custom PCB fabrication.</li>
+            <li>Performed preliminary thermal characterization to
+                inform cooling and enclosure design.</li>
+            <li>Coordinated electrical integration with mechanical
+                and software development.</li>
         </ul>
+    
+        <div class="project-gallery">
+            <figure>
+                <a href="./files/PDM_load.png">
+                    <img src="./files/PDM_load.png"
+                         alt="Electronic load measuring converter output"
+                         loading="lazy">
+                </a>
+                <figcaption>
+                    12.2 V output under a 2 A constant-current load
+                    during preliminary converter evaluation.
+                </figcaption>
+            </figure>
+    
+            <figure>
+                <a href="./files/PDM_thermal.png">
+                    <img src="./files/PDM_thermal.png"
+                         alt="Infrared thermal image of converter hardware"
+                         loading="lazy">
+                </a>
+                <figcaption>
+                    Infrared thermal characterization of
+                    power conversion hardware.
+                </figcaption>
+            </figure>
+        </div>
     </article>
 
     <article id="red-robot">
         <h3>CMU RoboClub — Red Robot Hackathon</h3>
+    
         <p class="project-status">
-            Independent PCB design | Fabricated and deployed
+            Independent PCB design | Fabricated and competition-tested
         </p>
-
-        <p>I developed the complete schematic and four-layer PCB
-        layout for the Red Robot Hackathon controller, replacing
-        an earlier module-based design with integrated ESP32,
-        motor and servo control, power regulation, and a
-        line-follower interface.</p>
-
-        <p>The boards were fabricated, debugged, and used at a 160-participant
-        hardware hackathon. We plan to use the platform
-        in future offerings of the Fun With Robots course.</p>
+    
+        <div class="project-gallery">
+    
+            <figure>
+                <a href="./files/RR_robot.png">
+                    <img src="./files/RR_robot.png"
+                         alt="Red Robot controller operating on a competition robot"
+                         loading="lazy">
+                </a>
+                <figcaption>The controller deployed during competition.</figcaption>
+            </figure>
+        </div>
+    
+        <div class="project-metrics">
+            <span><strong>160</strong> Participants</span>
+            <span><strong>~100</strong> Matches</span>
+            <span><strong>3</strong> PCB revisions</span>
+        </div>
+    
+        <p>
+            I designed the complete schematic and four-layer PCB
+            layout for RoboClub's Red Robot Hackathon controller,
+            replacing an existing module-based design with a single
+            integrated board.
+        </p>
+    
+        <ul>
+            <li>Integrated ESP32-WROOM-1, motor drivers, servo
+                interfaces, power regulation and line-following
+                sensor connectivity.</li>
+            <li>Worked with other officers to diagnose regulator
+                noise, insufficient effective capacitance and
+                motor-induced supply brownouts.</li>
+            <li>Validated decoupling changes on existing hardware
+                before incorporating them into the final PCB revision.</li>
+        </ul>
+    
+        <p>
+            The final boards operated successfully throughout the
+            hackathon and are being considered for future offerings
+            of CMU's Fun With Robots course.
+        </p>
     </article>
 
     <article id="last-anvil">
@@ -73,52 +148,102 @@
                 Last Anvil Innovations
             </a> — Ember Electronics
         </h3>
+    
         <p class="project-status">
             Lead Product Engineer | Pre-release product development
         </p>
-
-        <p>I develop custom electronics for FIRST Robotics Competition
-        robots, working from product requirements through component
-        selection, schematic design, PCB layout, and manufacturing
-        preparation.</p>
-
+    
+        <figure>
+            <a href="./files/LAI-5V-Buck.svg">
+                <img src="./files/LAI-5V-Buck.svg"
+                     alt="Hierarchical schematic of protected 5 V buck-boost power module"
+                     loading="lazy">
+            </a>
+            <figcaption>
+                Top-level electrical architecture of the
+                power module.
+            </figcaption>
+        </figure>
+    
+        <p>
+            I develop custom electronics for FIRST Robotics
+            Competition, translating product requirements into
+            circuit designs intended for manufacturable products.
+        </p>
+    
         <ul>
-            <li>Compact digital I/O peripherals.</li>
-            <li>A modular CAN-FD sensor architecture and networked
-            I/O aggregator, both in development.</li>
-            <li>A protected 5 V buck-boost power module integrating
-            reverse-polarity protection, undervoltage lockout,
-            an eFuse, and power monitoring.</li>
+            <li>Protected 5 V buck-boost power module with
+                input and output protection, USB-C outputs
+                and fault indication.</li>
+            <li>Modular CAN-FD sensor architecture and
+                networked I/O aggregator in development.</li>
+            <li>Component selection, schematic design,
+                PCB development and manufacturing considerations.</li>
         </ul>
     </article>
-
+    
     <article id="6502">
-        <h3>
-            <a href="https://eightbit.computer">6502 Computers</a>
-        </h3>
+        <h3>6502 Computer &amp; Integrated Flash Programmer</h3>
+    
         <p class="project-status">
             Functional breadboard computer |
-            Custom PCB and programmer in development
+            Custom PCB fabricated, programmer under development
         </p>
-
-        <p>I built a working 6502 breadboard computer following CMU's
-        <a href="https://breadboard.computer/">
-            Build Your Own Breadboard Computer course (98-341)
-        </a>, then adapted the architecture to a custom PCB with
-        an integrated CH32X035-based parallel flash programmer.
-        The programmer software is nearing completion, but hardware
-        validation is pending.</p>
-
-        <p>As a teaching assistant, I've helped expand the course
-        and troubleshoot other students' computers, including
-        issues involving electrical noise and parasitic capacitance.</p>
-
+    
+        <div class="project-gallery">
+            <figure>
+                <a href="./files/byobc.png">
+                    <img src="./files/byobc.png"
+                         alt="Hand-wired 6502 breadboard computer"
+                         loading="lazy">
+                </a>
+                <figcaption>
+                    Original breadboard implementation based on
+                    CMU's 98-341 course.
+                </figcaption>
+            </figure>
+    
+            <figure>
+                <a href="./files/unbreadboard.png">
+                    <img src="./files/unbreadboard.png"
+                         alt="Custom 6502 computer PCB with integrated microcontroller"
+                         loading="lazy">
+                </a>
+                <figcaption>
+                    My custom PCB implementation with an
+                    integrated CH32X035 flash programmer.
+                </figcaption>
+            </figure>
+        </div>
+    
+        <p>
+            After building a working 6502 computer through CMU's
+            <a href="https://breadboard.computer">
+                Build Your Own Breadboard Computer course
+            </a>, I adapted the architecture into a custom PCB
+            with integrated USB-based flash programming.
+        </p>
+    
+        <ul>
+            <li>Designed and fabricated a PCB integrating the
+                processor, memory, address decoding and peripherals.</li>
+            <li>Developed microcontroller firmware for programming
+                parallel flash memory in-system. Hardware validation
+                is pending.</li>
+            <li>Contributed to course development and helped students
+                diagnose electrical noise, parasitic capacitance
+                and other hardware issues as a teaching assistant.</li>
+        </ul>
+    
+        <p>
+            Future work includes FPGA-based peripheral development
+            for keyboard input and video output.
+        </p>
+    
         <p>
             <a href="https://github.com/superdude311/6502-debugger">
-                Flash programmer source code
+                Programmer source code
             </a>
-            ·
-            <a href="https://eightbit.computer/">More 8-bit projects</a>
         </p>
     </article>
 
