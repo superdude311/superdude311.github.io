@@ -71,5 +71,78 @@ footer{
   font-size:.9rem;
 }
 
+
+/* Project images */
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+#projects .project-gallery figure {
+    margin: 0;
+}
+
+#projects figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+
+.project-gallery img {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+.project-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin: 1rem 0;
+}
+
+#projects .project-detail figure {
+    margin: 0;
+}
+
+#projects .project-detail p:first-child {
+    margin-top: 0;
+}
+
+#projects figcaption {
+    font-size: 0.85em;
+    opacity: 0.8;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.project-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0.75rem 0;
+}
+
+.project-metrics strong {
+    display: block;
+    font-size: 1.4em;
+}
+
+#projects article + article {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #8885;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .project-gallery,
+    .project-detail {
+        grid-template-columns: 1fr;
+    }
+}
 /* Make your small note look muted without inline styles */
 p[style*="font-size:12px"]{ color:var(--muted); }
